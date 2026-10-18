@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Srini's Learning Hub · AI/ML · Data Engineering · DSA</title>
+<meta name="description" content="A curated hub of AI/ML, LLM, Data Engineering and DSA resources, roadmaps, daily challenges, quizzes and architecture patterns." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>" />
+<style>
+  :root {
+    --bg: #0b1020; --bg2: #111833; --card: #151d3b; --line: #26305a;
+    --text: #e6e9f5; --muted: #9aa3c7; --accent: #7c5cff; --accent2: #22d3ee;
+    --ai: #a78bfa; --llm: #f472b6; --de: #22d3ee; --dsa: #34d399;
+    --ok: #34d399; --bad: #f87171; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
+  .logo { font-weight: 800; font-size: 1.1rem; color: var(--text); }
+  .logo span { color: var(--accent2); }
+  .links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .links a { color: var(--muted); font-size: .92rem; }
+  .links a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 860px) { .links { display: none; } }
+
+  header.hero { padding: 90px 0 70px; background: radial-gradient(1000px 400px at 15% 0%, rgba(124,92,255,.25), transparent), radial-gradient(800px 400px at 90% 20%, rgba(34,211,238,.15), transparent); }
+  .eyebrow { display: inline-block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent2); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; margin: 18px 0 14px; }
+  h1 em { font-style: normal; color: var(--accent2); }
+  .lead { color: var(--muted); max-width: 680px; font-size: 1.1rem; }
+  .cta { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; font-size: .95rem; }
+  .btn.primary { background: linear-gradient(90deg, var(--accent), #5b8cff); border: 0; }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
+  .stats { display: flex; gap: 34px; margin-top: 44px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 1.8rem; }
+  .stat span { color: var(--muted); font-size: .88rem; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  section:nth-of-type(even) { background: var(--bg2); }
+  .kicker { color: var(--accent2); font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 6px 0 8px; }
+  .sub { color: var(--muted); max-width: 720px; margin-bottom: 30px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+
+  .tag { display: inline-block; font-size: .72rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-right: 4px; }
+  .t-ai { color: var(--ai); border-color: rgba(167,139,250,.45); }
+  .t-llm { color: var(--llm); border-color: rgba(244,114,182,.45); }
+  .t-de { color: var(--de); border-color: rgba(34,211,238,.45); }
+  .t-dsa { color: var(--dsa); border-color: rgba(52,211,153,.45); }
+
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
+  .filters input, .filters select { background: var(--card); border: 1px solid var(--line); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: .92rem; }
+  .filters input { flex: 1; min-width: 220px; }
+  .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font-size: .88rem; }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .res h3 { margin: 10px 0 6px; font-size: 1.05rem; }
+  .res p { color: var(--muted); font-size: .9rem; margin: 0 0 12px; }
+  .res .foot { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; }
+  .res label { color: var(--muted); cursor: pointer; display: flex; gap: 6px; align-items: center; }
+  .res.done { opacity: .6; }
+  .count { color: var(--muted); font-size: .9rem; margin-bottom: 12px; }
+  .progress { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 6px 0 22px; max-width: 420px; }
+  .progress i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--accent); transition: transform .3s; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+  .steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .step .num { font-size: .85rem; color: var(--accent2); font-weight: 700; }
+  .step h3 { margin: 6px 0; }
+  .step p { color: var(--muted); font-size: .92rem; margin: 0 0 10px; }
+  .step small { color: var(--accent); font-weight: 600; }
+  .note { margin-top: 20px; padding: 14px 18px; border: 1px solid var(--line); background: rgba(124,92,255,.08); border-radius: 10px; color: var(--muted); }
+
+  .challenge h3 { margin: 10px 0; }
+  pre { background: #0a0f1f; border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: .86rem; color: #cfd6ff; }
+  code { font-family: "Cascadia Code", Consolas, monospace; }
+  .reveal { display: none; margin-top: 14px; }
+  .reveal.show { display: block; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+  .opt { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #0f1630; color: var(--text); cursor: pointer; font-size: .95rem; }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt.correct { border-color: var(--ok); background: rgba(52,211,153,.12); }
+  .opt.wrong { border-color: var(--bad); background: rgba(248,113,113,.12); }
+  .qmeta { display: flex; justify-content: space-between; color: var(--muted); font-size: .9rem; }
+  .explain { margin-top: 12px; color: var(--muted); display: none; }
+  .explain.show { display: block; }
+
+  .arch { margin-bottom: 18px; }
+  .arch summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .arch summary::-webkit-details-marker { display: none; }
+  .arch summary h3 { margin: 4px 0; }
+  .arch summary .plus { font-size: 1.4rem; color: var(--muted); transition: transform .2s; }
+  .arch[open] summary .plus { transform: rotate(45deg); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0; }
+  .node { background: #0f1630; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: .86rem; text-align: center; }
+  .node small { display: block; color: var(--muted); font-size: .74rem; }
+  .arrow { color: var(--accent2); font-weight: 700; }
+  .arch ul { color: var(--muted); padding-left: 20px; }
+  .arch li b { color: var(--text); }
+  .iq { margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(34,211,238,.06); border: 1px solid rgba(34,211,238,.25); }
+
+  .pattern h3 { margin: 0 0 4px; font-size: 1rem; }
+  .pattern p { margin: 0 0 8px; color: var(--muted); font-size: .88rem; }
+  .pattern .when { font-size: .8rem; color: var(--dsa); }
+
+  .repo h3 { margin: 0 0 6px; font-size: 1rem; word-break: break-word; }
+  .repo p { color: var(--muted); font-size: .88rem; margin: 0 0 10px; min-height: 2.6em; }
+  .repo .meta { font-size: .8rem; color: var(--muted); display: flex; gap: 12px; }
+
+  footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Srini's <span>Learning Hub</span></a>
+    <div class="links">
+      <a href="#resources">Resources</a>
+      <a href="#roadmap">Roadmaps</a>
+      <a href="#challenge">Daily challenge</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#bug">Find the bug</a>
+      <a href="#architecture">Architectures</a>
+      <a href="#dsa">DSA patterns</a>
+      <a href="#projects">Projects</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">AI/ML · LLMs · Data Engineering · DSA</span>
+    <h1>Learn, build, and <em>interview-ready</em> — in one place.</h1>
+    <p class="lead">A curated hub of free learning resources, structured roadmaps, daily practice problems, interview quizzes, and production architecture patterns for ML engineers and data engineers.</p>
+    <div class="cta">
+      <a class="btn primary" href="#resources">Explore resources</a>
+      <a class="btn" href="#challenge">Today's challenge</a>
+      <a class="btn" href="https://github.com/srinugsr2020" target="_blank" rel="noopener">GitHub profile</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statRes">0</b><span>Curated resources</span></div>
+      <div class="stat"><b>4</b><span>Learning tracks</span></div>
+      <div class="stat"><b id="statQ">0</b><span>Interview questions</span></div>
+      <div class="stat"><b id="statArch">0</b><span>Architecture patterns</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="resources">
+  <div class="wrap">
+    <div class="kicker">Explore the library</div>
+    <h2>Curated learning resources</h2>
+    <p class="sub">Filter by track, level, or type. Tick resources off as you complete them — your progress is saved in this browser.</p>
+    <div class="filters" id="trackChips"></div>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search resources (e.g. Spark, transformers, graphs)…" />
+      <select id="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+      <select id="type"><option value="">All types</option><option>Course</option><option>Docs</option><option>Book</option><option>Repo</option><option>Practice</option><option>Article</option></select>
+    </div>
+    <div class="count" id="resCount"></div>
+    <div class="progress"><i id="progBar"></i></div>
+    <div class="grid" id="resGrid"></div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="kicker">Your learning path</div>
+    <h2>Roadmaps</h2>
+    <p class="sub">Pick a track. Build fundamentals first, then progress toward production systems. Ship one small project at each stage.</p>
+    <div class="tabs" id="roadTabs"></div>
+    <div class="steps" id="roadSteps"></div>
+    <div class="note"><b>Practical advice:</b> timelines are indicative — adjust them to your experience and available time. Document every project in a README with the problem, approach, and results.</div>
+  </div>
+</section>
+
+<section id="challenge">
+  <div class="wrap">
+    <div class="kicker">Practice every day</div>
+    <h2>Daily challenge</h2>
+    <p class="sub">A new problem every day, rotating across SQL, Python, PySpark, ML, and DSA. Try it first, then reveal the solution.</p>
+    <div class="card challenge">
+      <span class="tag" id="chTag"></span> <span class="tag" id="chDate"></span>
+      <h3 id="chTitle">Loading today's challenge…</h3>
+      <p id="chPrompt" style="color:var(--muted)"></p>
+      <pre id="chSetup" style="display:none"><code></code></pre>
+      <div class="row">
+        <button class="btn primary" id="chReveal">Reveal solution</button>
+        <button class="btn" id="chPrev">← Previous</button>
+        <button class="btn" id="chNext">Next →</button>
+      </div>
+      <div class="reveal" id="chSolution">
+        <pre><code id="chCode"></code></pre>
+        <p style="color:var(--muted)" id="chWhy"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="kicker">Test your knowledge</div>
+    <h2>Interview quiz</h2>
+    <p class="sub">Mixed technical interview questions across all four tracks. Each answer comes with an explanation.</p>
+    <div class="tabs" id="quizTabs"></div>
+    <div class="card">
+      <div class="qmeta"><span id="qNum"></span><span id="qScore"></span></div>
+      <h3 id="qText"></h3>
+      <div id="qOpts"></div>
+      <div class="explain" id="qExplain"></div>
+      <div class="row"><button class="btn primary" id="qNext" style="display:none">Next question →</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="bug">
+  <div class="wrap">
+    <div class="kicker">Production troubleshooting</div>
+    <h2>Find the bug</h2>
+    <p class="sub">Realistic failures from pipelines, models, and algorithms. Identify the root cause before revealing the fix.</p>
+    <div class="card">
+      <span class="tag" id="bugTag"></span>
+      <h3 id="bugTitle"></h3>
+      <p id="bugStory" style="color:var(--muted)"></p>
+      <pre><code id="bugCode"></code></pre>
+      <div class="row">
+        <button class="btn primary" id="bugReveal">Reveal root cause</button>
+        <button class="btn" id="bugNext">Next scenario →</button>
+      </div>
+      <div class="reveal" id="bugAnswer">
+        <p><b>Root cause:</b> <span id="bugCause"></span></p>
+        <p><b>Fix:</b> <span id="bugFix"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wrap">
+    <div class="kicker">System design</div>
+    <h2>Architecture library</h2>
+    <p class="sub">Production-style designs for data and ML platforms — how data flows, what can fail, and how to explain the trade-offs in a senior interview.</p>
+    <div id="archList"></div>
+  </div>
+</section>
+
+<section id="dsa">
+  <div class="wrap">
+    <div class="kicker">Recognise the pattern</div>
+    <h2>DSA pattern cheat sheet</h2>
+    <p class="sub">Most interview problems map to a small set of patterns. Learn the signal that tells you which one to use.</p>
+    <div class="grid" id="patternGrid"></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker">Portfolio</div>
+    <h2>My GitHub repositories</h2>
+    <p class="sub">Live from <a href="https://github.com/srinugsr2020" target="_blank" rel="noopener">github.com/srinugsr2020</a>, most recently updated first.</p>
+    <div class="grid" id="repoGrid"><div class="card">Loading repositories…</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Built by <a href="https://github.com/srinugsr2020" target="_blank" rel="noopener">srinugsr2020</a> · Hosted on GitHub Pages · All linked resources belong to their respective authors.
+  </div>
+</footer>
+
+<script>
+const TRACKS = { ai: "AI / ML", llm: "LLMs & GenAI", de: "Data Engineering", dsa: "DSA" };
+
+const RESOURCES = [
+  // AI / ML
+  { t: "ai", title: "ML for Beginners (Microsoft)", url: "https://github.com/microsoft/ML-For-Beginners", level: "Beginner", type: "Course", desc: "12-week, 26-lesson classic ML curriculum with quizzes and hands-on notebooks." },
+  { t: "ai", title: "Machine Learning Specialization (Andrew Ng)", url: "https://www.coursera.org/specializations/machine-learning-introduction", level: "Beginner", type: "Course", desc: "The definitive intro to supervised, unsupervised learning and ML best practices." },
+  { t: "ai", title: "Kaggle Learn", url: "https://www.kaggle.com/learn", level: "Beginner", type: "Practice", desc: "Short, free interactive courses on Python, pandas, ML, feature engineering and more." },
+  { t: "ai", title: "Hands-On Machine Learning (3rd ed.) notebooks", url: "https://github.com/ageron/handson-ml3", level: "Intermediate", type: "Repo", desc: "Scikit-Learn, Keras and TensorFlow notebooks accompanying Aurélien Géron's book." },
+  { t: "ai", title: "scikit-learn User Guide", url: "https://scikit-learn.org/stable/user_guide.html", level: "Intermediate", type: "Docs", desc: "Model selection, pipelines, preprocessing and every classic algorithm explained." },
+  { t: "ai", title: "Practical Deep Learning (fast.ai)", url: "https://course.fast.ai/", level: "Intermediate", type: "Course", desc: "Top-down, code-first deep learning course for practitioners." },
+  { t: "ai", title: "Dive into Deep Learning", url: "https://d2l.ai/", level: "Advanced", type: "Book", desc: "Interactive DL book with math, figures and runnable PyTorch code." },
+  { t: "ai", title: "PyTorch Tutorials", url: "https://pytorch.org/tutorials/", level: "Intermediate", type: "Docs", desc: "Official tutorials from tensors to distributed training." },
+  { t: "ai", title: "Machine Learning Systems (Harvard CS249r)", url: "https://mlsysbook.ai/", level: "Advanced", type: "Book", desc: "Engineering ML systems end to end: data, training, deployment, efficiency." },
+  // LLMs
+  { t: "llm", title: "Build a Large Language Model (From Scratch)", url: "https://github.com/rasbt/LLMs-from-scratch", level: "Intermediate", type: "Repo", desc: "Implement a GPT-style LLM step by step in PyTorch — pretraining and fine-tuning." },
+  { t: "llm", title: "Neural Networks: Zero to Hero (Karpathy)", url: "https://karpathy.ai/zero-to-hero.html", level: "Intermediate", type: "Course", desc: "Backprop, makemore and building GPT from scratch, explained line by line." },
+  { t: "llm", title: "The Illustrated Transformer", url: "https://jalammar.github.io/illustrated-transformer/", level: "Beginner", type: "Article", desc: "The most approachable visual explanation of attention and transformers." },
+  { t: "llm", title: "Hugging Face LLM Course", url: "https://huggingface.co/learn/llm-course", level: "Intermediate", type: "Course", desc: "Transformers, tokenizers, datasets, fine-tuning and sharing models." },
+  { t: "llm", title: "Hands-On Large Language Models", url: "https://github.com/HandsOnLLM/Hands-On-Large-Language-Models", level: "Intermediate", type: "Repo", desc: "Code for the O'Reilly book: embeddings, semantic search, RAG and fine-tuning." },
+  { t: "llm", title: "Generative AI for Beginners (Microsoft)", url: "https://github.com/microsoft/generative-ai-for-beginners", level: "Beginner", type: "Course", desc: "21 lessons on building GenAI apps: prompting, RAG, agents, security." },
+  { t: "llm", title: "Prompt Engineering Guide", url: "https://www.promptingguide.ai/", level: "Beginner", type: "Docs", desc: "Prompting techniques, agents, RAG and model-specific guidance." },
+  { t: "llm", title: "Awesome Generative AI Guide", url: "https://github.com/aishwaryanr/awesome-generative-ai-guide", level: "Intermediate", type: "Repo", desc: "Research updates, interview prep, courses and notebooks for GenAI." },
+  // Data Engineering
+  { t: "de", title: "SQLBolt", url: "https://sqlbolt.com/", level: "Beginner", type: "Practice", desc: "Interactive SQL lessons from SELECT to joins and aggregations." },
+  { t: "de", title: "Data Engineering Zoomcamp", url: "https://github.com/DataTalksClub/data-engineering-zoomcamp", level: "Intermediate", type: "Course", desc: "Free 9-week course: Docker, orchestration, warehouses, dbt, Spark, Kafka." },
+  { t: "de", title: "Apache Spark Documentation", url: "https://spark.apache.org/docs/latest/", level: "Intermediate", type: "Docs", desc: "Spark SQL, DataFrames, Structured Streaming and performance tuning." },
+  { t: "de", title: "Delta Lake Documentation", url: "https://docs.delta.io/latest/index.html", level: "Intermediate", type: "Docs", desc: "ACID tables, MERGE, time travel and schema evolution on the lakehouse." },
+  { t: "de", title: "Apache Kafka Documentation", url: "https://kafka.apache.org/documentation/", level: "Advanced", type: "Docs", desc: "Topics, partitions, consumer groups, delivery semantics and Kafka Streams." },
+  { t: "de", title: "Apache Airflow Documentation", url: "https://airflow.apache.org/docs/", level: "Intermediate", type: "Docs", desc: "DAGs, scheduling, retries, sensors and orchestration best practices." },
+  { t: "de", title: "Microsoft Fabric Documentation", url: "https://learn.microsoft.com/fabric/", level: "Intermediate", type: "Docs", desc: "Lakehouse, Warehouse, Data Factory, Real-Time Intelligence and Power BI." },
+  { t: "de", title: "Azure Databricks Documentation", url: "https://learn.microsoft.com/azure/databricks/", level: "Intermediate", type: "Docs", desc: "Notebooks, jobs, Unity Catalog, Delta Live Tables and ML on Azure." },
+  { t: "de", title: "dbt Documentation", url: "https://docs.getdbt.com/", level: "Intermediate", type: "Docs", desc: "Analytics engineering: modular SQL models, tests and documentation." },
+  { t: "de", title: "Designing Data-Intensive Applications", url: "https://dataintensive.net/", level: "Advanced", type: "Book", desc: "Replication, partitioning, consistency, batch and stream processing — the classic." },
+  // DSA
+  { t: "dsa", title: "NeetCode Roadmap", url: "https://neetcode.io/roadmap", level: "Beginner", type: "Practice", desc: "Structured problem list grouped by pattern, with video solutions." },
+  { t: "dsa", title: "Tech Interview Handbook", url: "https://www.techinterviewhandbook.org/", level: "Beginner", type: "Docs", desc: "Algorithm cheatsheets, study plans and behavioural interview prep." },
+  { t: "dsa", title: "LeetCode Problem Set", url: "https://leetcode.com/problemset/", level: "Intermediate", type: "Practice", desc: "The standard practice platform for coding interviews." },
+  { t: "dsa", title: "VisuAlgo", url: "https://visualgo.net/", level: "Beginner", type: "Practice", desc: "Animated visualisations of data structures and algorithms." },
+  { t: "dsa", title: "MIT 6.006 Introduction to Algorithms", url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/", level: "Intermediate", type: "Course", desc: "Rigorous lectures and problem sets on core algorithms." },
+  { t: "dsa", title: "CP-Algorithms", url: "https://cp-algorithms.com/", level: "Advanced", type: "Docs", desc: "In-depth articles on graphs, DP, number theory and string algorithms." },
+  { t: "dsa", title: "Big-O Cheat Sheet", url: "https://www.bigocheatsheet.com/", level: "Beginner", type: "Article", desc: "Time and space complexity of common operations at a glance." },
+];
+
+const ROADMAPS = {
+  ai: [
+    ["Foundations", "Python, NumPy, pandas, linear algebra, probability, statistics and data visualisation.", "4–6 weeks"],
+    ["Classic ML", "Regression, trees, ensembles, clustering, feature engineering, cross-validation and metrics.", "6–8 weeks"],
+    ["Deep learning", "Neural networks, backprop, CNNs, RNNs, PyTorch training loops, regularisation and tuning.", "6–8 weeks"],
+    ["MLOps & production", "Experiment tracking, model registries, CI/CD, batch/real-time serving, monitoring and drift.", "Ongoing"],
+  ],
+  llm: [
+    ["Transformer fundamentals", "Tokenization, embeddings, self-attention, positional encoding and decoder-only models.", "3–4 weeks"],
+    ["Build & fine-tune", "Pretrain a small GPT, then instruction-tune and apply LoRA / PEFT to an open model.", "4–6 weeks"],
+    ["RAG & agents", "Chunking, vector search, hybrid retrieval, re-ranking, tool calling and agent workflows.", "4–6 weeks"],
+    ["Evaluation & safety", "Offline evals, LLM-as-judge, guardrails, prompt-injection defence, cost and latency tuning.", "Ongoing"],
+  ],
+  de: [
+    ["Foundations", "SQL (joins, windows, CTEs), Python, Git, Linux, relational modelling and normalisation.", "3–5 weeks"],
+    ["Data pipelines", "Batch ETL/ELT, APIs, file formats (Parquet, Avro), orchestration and incremental loads.", "3–5 weeks"],
+    ["Big data & cloud", "Spark, lakehouse (Delta), medallion architecture, partitioning, Fabric / Databricks / ADLS.", "5–8 weeks"],
+    ["Production engineering", "Streaming (Kafka), CI/CD, data quality, observability, governance and cost optimisation.", "Ongoing"],
+  ],
+  dsa: [
+    ["Core structures", "Arrays, strings, hash maps, stacks, queues, linked lists and Big-O analysis.", "3–4 weeks"],
+    ["Patterns", "Two pointers, sliding window, binary search, prefix sums, intervals, monotonic stack.", "4–6 weeks"],
+    ["Trees & graphs", "DFS/BFS, BST, heaps, tries, topological sort, union-find, Dijkstra.", "4–6 weeks"],
+    ["Dynamic programming", "1D/2D DP, knapsack, subsequences, interval DP, plus timed mock interviews.", "Ongoing"],
+  ],
+};
+
+const CHALLENGES = [
+  { tag: "SQL", t: "de", title: "Second-highest salary per department",
+    prompt: "Given employees(id, name, dept_id, salary), return the second-highest distinct salary in each department. Departments with only one distinct salary should be excluded.",
+    code: `SELECT dept_id, salary
+FROM (
+  SELECT dept_id, salary,
+         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk
+  FROM employees
+) t
+WHERE rnk = 2
+GROUP BY dept_id, salary;`,
+    why: "DENSE_RANK assigns the same rank to ties without gaps, so rank 2 is always the second distinct salary. ROW_NUMBER would break on ties." },
+  { tag: "PySpark", t: "de", title: "Deduplicate CDC records — keep the latest",
+    prompt: "A DataFrame `df` holds change events with columns (customer_id, updated_at, payload). Keep only the most recent row per customer_id.",
+    code: `from pyspark.sql import Window, functions as F
+
+w = Window.partitionBy("customer_id").orderBy(F.col("updated_at").desc())
+latest = (df.withColumn("rn", F.row_number().over(w))
+            .filter("rn = 1")
+            .drop("rn"))`,
+    why: "row_number over a partition is deterministic given a total order. Add a tiebreaker column (e.g. an offset or sequence number) if updated_at can collide." },
+  { tag: "Python", t: "ai", title: "Stratified train/test split",
+    prompt: "You have an imbalanced binary dataset (3% positives). Split X, y into 80/20 train/test so both sets keep the same class ratio, reproducibly.",
+    code: `from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42)`,
+    why: "stratify=y preserves the 3% positive rate in both splits; random_state makes it reproducible. Without stratification the test set may contain very few positives." },
+  { tag: "DSA", t: "dsa", title: "Longest substring without repeating characters",
+    prompt: "Given a string s, return the length of the longest substring without repeating characters. Target O(n).",
+    code: `def length_of_longest_substring(s: str) -> int:
+    last = {}
+    left = best = 0
+    for right, ch in enumerate(s):
+        if ch in last and last[ch] >= left:
+            left = last[ch] + 1
+        last[ch] = right
+        best = max(best, right - left + 1)
+    return best`,
+    why: "Sliding window: the hash map stores the last index of each character so the left pointer jumps directly past a duplicate — each index is visited once." },
+  { tag: "LLM", t: "llm", title: "Chunk a document for RAG",
+    prompt: "Write a function that splits text into chunks of ~N tokens (approximate tokens as words) with an overlap of K words, so context is not lost at boundaries.",
+    code: `def chunk_words(text: str, size: int = 200, overlap: int = 40):
+    words = text.split()
+    step = size - overlap
+    return [" ".join(words[i:i + size])
+            for i in range(0, max(len(words) - overlap, 1), step)]`,
+    why: "Overlap keeps sentences that cross a boundary retrievable from either chunk. In production, split on semantic boundaries (headings, paragraphs) and count real tokens with the model's tokenizer." },
+  { tag: "SQL", t: "de", title: "7-day rolling average of daily revenue",
+    prompt: "Given daily_sales(sale_date, revenue) with one row per day, compute the 7-day rolling average revenue for each date.",
+    code: `SELECT sale_date,
+       AVG(revenue) OVER (
+         ORDER BY sale_date
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) AS rolling_7d_avg
+FROM daily_sales;`,
+    why: "A ROWS frame counts physical rows. If days can be missing, generate a calendar table and LEFT JOIN first, or use a RANGE frame with an interval where supported." },
+  { tag: "DSA", t: "dsa", title: "Top K frequent elements",
+    prompt: "Given an integer array nums and k, return the k most frequent elements. Aim for better than O(n log n).",
+    code: `from collections import Counter
+
+def top_k_frequent(nums, k):
+    buckets = [[] for _ in range(len(nums) + 1)]
+    for num, freq in Counter(nums).items():
+        buckets[freq].append(num)
+    out = []
+    for freq in range(len(buckets) - 1, 0, -1):
+        out.extend(buckets[freq])
+        if len(out) >= k:
+            return out[:k]
+    return out`,
+    why: "Bucket sort by frequency is O(n). A size-k min-heap (O(n log k)) is the other common answer." },
+  { tag: "ML", t: "ai", title: "Prevent data leakage in preprocessing",
+    prompt: "You scale features and train a logistic regression with 5-fold CV. How do you ensure the scaler never sees validation data?",
+    code: `from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+
+pipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+scores = cross_val_score(pipe, X, y, cv=5, scoring="roc_auc")`,
+    why: "Wrapping preprocessing in a Pipeline means the scaler is re-fitted on the training folds only in each split. Fitting it on the full dataset first leaks validation statistics." },
+  { tag: "PySpark", t: "de", title: "Fix a skewed join",
+    prompt: "Joining a 2 TB fact table to a 50 MB dimension table is slow and one task runs for hours. What do you change?",
+    code: `from pyspark.sql.functions import broadcast
+
+result = facts.join(broadcast(dim), "product_id", "left")
+# Also consider: spark.conf.set("spark.sql.adaptive.enabled", "true")
+#                spark.conf.set("spark.sql.adaptive.skewJoin.enabled", "true")`,
+    why: "Broadcasting the small table removes the shuffle entirely, so a hot key can't pile onto one task. For large-large skewed joins, use AQE skew-join handling or salt the hot keys." },
+  { tag: "DSA", t: "dsa", title: "Number of islands",
+    prompt: "Given an m×n grid of '1' (land) and '0' (water), count the islands (4-directionally connected land).",
+    code: `def num_islands(grid):
+    rows, cols = len(grid), len(grid[0])
+    def sink(r, c):
+        stack = [(r, c)]
+        while stack:
+            r, c = stack.pop()
+            if 0 <= r < rows and 0 <= c < cols and grid[r][c] == "1":
+                grid[r][c] = "0"
+                stack.extend([(r+1, c), (r-1, c), (r, c+1), (r, c-1)])
+    count = 0
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == "1":
+                count += 1
+                sink(r, c)
+    return count`,
+    why: "Each unvisited land cell starts a flood fill that marks its whole island. Iterative DFS avoids recursion-depth limits on large grids. O(m·n)." },
+];
+
+const QUIZ = [
+  { t: "de", q: "Which window function returns the same rank for ties and leaves no gaps afterwards?", o: ["ROW_NUMBER()", "RANK()", "DENSE_RANK()", "NTILE()"], a: 2, e: "DENSE_RANK gives ties the same rank and the next rank is consecutive (1,1,2). RANK leaves gaps (1,1,3)." },
+  { t: "de", q: "In a medallion architecture, where should deduplication and schema validation primarily happen?", o: ["Bronze", "Silver", "Gold", "In the BI tool"], a: 1, e: "Bronze preserves raw data for replay; Silver cleans, validates and deduplicates; Gold applies business aggregations." },
+  { t: "de", q: "What makes a pipeline write idempotent?", o: ["Running it on a schedule", "Re-running it produces the same final state", "Using Parquet files", "Writing to multiple sinks"], a: 1, e: "Idempotent writes (e.g. MERGE on business keys or overwrite of a partition) let you safely retry without duplicating data." },
+  { t: "de", q: "In Kafka, what guarantees ordering of messages?", o: ["Ordering across the whole topic", "Ordering within a partition", "Ordering within a consumer group", "No ordering at all"], a: 1, e: "Kafka only guarantees order within a partition. Choose the partition key so that events that must be ordered share a key." },
+  { t: "ai", q: "Your model has 99% training accuracy and 70% validation accuracy. What is the most likely issue?", o: ["Underfitting", "Overfitting", "Data leakage", "Class imbalance"], a: 1, e: "A large gap between training and validation performance signals high variance (overfitting). Regularise, simplify, or add data." },
+  { t: "ai", q: "For a fraud dataset with 0.5% positives, which metric is most informative?", o: ["Accuracy", "PR-AUC / recall at a fixed precision", "R²", "Mean squared error"], a: 1, e: "Accuracy is ~99.5% for a model that predicts 'not fraud' for everything. Precision-recall metrics focus on the rare class." },
+  { t: "ai", q: "What does L1 regularisation tend to do that L2 does not?", o: ["Speed up training", "Drive some weights exactly to zero", "Increase model variance", "Remove the need for scaling"], a: 1, e: "The L1 penalty produces sparse solutions, effectively performing feature selection. L2 shrinks weights smoothly but rarely to zero." },
+  { t: "llm", q: "Why is attention scaled by √dₖ in a transformer?", o: ["To reduce memory", "To keep dot products from growing large and saturating softmax", "To normalise token embeddings", "To enable causal masking"], a: 1, e: "Large dot products push softmax into regions with tiny gradients. Dividing by √dₖ keeps the variance of the scores stable." },
+  { t: "llm", q: "What is the main purpose of Retrieval-Augmented Generation (RAG)?", o: ["Make the model smaller", "Ground answers in up-to-date or private data at inference time", "Replace fine-tuning in all cases", "Speed up tokenization"], a: 1, e: "RAG retrieves relevant context and injects it into the prompt so the model answers from current, specific sources without retraining." },
+  { t: "llm", q: "LoRA fine-tuning works by…", o: ["Updating every weight with a lower learning rate", "Training small low-rank matrices added to frozen weights", "Removing attention layers", "Quantising the model to 4 bits"], a: 1, e: "LoRA freezes the base model and learns low-rank update matrices, cutting trainable parameters and memory drastically." },
+  { t: "dsa", q: "What is the time complexity of searching a balanced binary search tree?", o: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], a: 1, e: "Each comparison halves the remaining search space in a balanced BST, giving O(log n). An unbalanced BST can degrade to O(n)." },
+  { t: "dsa", q: "Which data structure is best for always retrieving the current minimum efficiently?", o: ["Stack", "Queue", "Min-heap", "Hash map"], a: 2, e: "A binary min-heap returns the minimum in O(1) and supports insert / pop in O(log n)." },
+  { t: "dsa", q: "To find the shortest path in an unweighted graph, use…", o: ["DFS", "BFS", "Dijkstra with a max-heap", "Topological sort"], a: 1, e: "BFS explores in layers, so the first time it reaches a node is via the fewest edges. Dijkstra is for non-negative weighted edges." },
+];
+
+const BUGS = [
+  { tag: "Data Engineering", title: "Row counts double after a rerun",
+    story: "A daily job failed halfway and was rerun. The next morning, the reporting table showed double revenue for that day.",
+    code: `df = spark.read.parquet(f"/raw/sales/date={run_date}")
+clean = transform(df)
+clean.write.mode("append").saveAsTable("silver.sales")`,
+    cause: "The write is append-only and not idempotent. The partial first run had already written rows, and the rerun appended them again.",
+    fix: "Make the write idempotent: overwrite only the run_date partition (dynamic partition overwrite / replaceWhere), or MERGE on a business key." },
+  { tag: "Data Engineering", title: "The incremental load silently skips records",
+    story: "An incremental pipeline loads rows where updated_at > last_watermark. Some late-arriving updates never reach the target.",
+    code: `new_rows = src.filter(col("updated_at") > last_watermark)
+write(new_rows)
+save_watermark(datetime.utcnow())`,
+    cause: "The watermark is set to the job's wall-clock time, not the max updated_at actually processed. Rows committed in the source while the job ran (or with slightly older timestamps) fall behind the watermark.",
+    fix: "Persist max(updated_at) from the processed batch, and only after a successful write. Consider a small look-back overlap combined with an idempotent MERGE." },
+  { tag: "Machine Learning", title: "Great offline AUC, terrible in production",
+    story: "A churn model scores 0.97 AUC in validation but performs barely better than random after deployment.",
+    code: `df["days_since_cancel_request"] = (today - df["cancel_request_date"]).dt.days
+X, y = df[features], df["churned"]
+X_train, X_test, y_train, y_test = train_test_split(X, y)`,
+    cause: "Target leakage: days_since_cancel_request is only known once a customer is already churning, so it isn't available at prediction time. The random split also mixes future with past.",
+    fix: "Only use features available at prediction time (point-in-time correct joins) and validate with a time-based split." },
+  { tag: "LLMs", title: "The RAG bot answers confidently — and wrongly",
+    story: "Users report the assistant quoting policies that were updated months ago. The new policy document was indexed last week.",
+    code: `docs = vector_store.similarity_search(query, k=3)
+prompt = f"Answer using the context:\\n{docs}\\n\\nQ: {query}"`,
+    cause: "Both the old and new versions are in the index, and with k=3 the outdated chunks rank equally or higher. Nothing filters by version, and the prompt doesn't tell the model to prefer recent sources or abstain.",
+    fix: "Delete or tombstone superseded documents on re-index, store version/effective-date metadata and filter on it, and instruct the model to cite sources and say when it doesn't know." },
+  { tag: "DSA", title: "Binary search runs forever",
+    story: "A function to find the first index where nums[i] >= target hangs on some inputs.",
+    code: `def lower_bound(nums, target):
+    lo, hi = 0, len(nums)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if nums[mid] < target:
+            lo = mid
+        else:
+            hi = mid
+    return lo`,
+    cause: "When nums[mid] < target, lo = mid doesn't make progress when hi - lo == 1 (mid == lo), causing an infinite loop.",
+    fix: "Use lo = mid + 1 in that branch. The invariant is: everything before lo is < target, everything from hi onward is >= target." },
+];
+
+const ARCHITECTURES = [
+  { n: "01 · Batch processing", title: "Enterprise batch data pipeline", t: "de",
+    desc: "Process large volumes of source data on a schedule, validate it, and publish reliable datasets for analytics.",
+    flow: [["Sources", "DB / Files / APIs"], ["Ingestion", "Data Factory / Airflow"], ["Raw storage", "ADLS / OneLake"], ["Transform", "Spark / SQL"], ["Serving", "Warehouse / BI"]],
+    points: [["Ingestion", "Extract new or changed data via scheduled jobs, APIs, files or CDC."], ["Raw layer", "Preserve source data and ingestion metadata for replay and investigation."], ["Transform", "Standardise schemas, join datasets and apply business rules with Spark or SQL."], ["Validation", "Check required fields, duplicate keys, row counts and reconciliation totals."], ["Failure handling", "Retry transient errors, quarantine bad records, alert, and rerun with idempotent writes."]],
+    iq: ["How would you design a pipeline that processes 500M records a day?", "Discuss incremental ingestion, partitioning, data skew, write strategy (MERGE vs partition overwrite), reconciliation, monitoring and recovery. Size compute from measured throughput."] },
+  { n: "02 · Streaming", title: "Real-time event streaming platform", t: "de",
+    desc: "Ingest continuous events, process them with low latency, and serve current state while retaining history.",
+    flow: [["Producers", "Apps / IoT / Feeds"], ["Kafka / Event Hubs", "Partitioned topics"], ["Stream processing", "Spark / Flink"], ["Hot store", "Redis / Eventhouse"], ["History", "Lakehouse"]],
+    points: [["Partitioning", "Pick keys that balance load yet preserve ordering where it matters."], ["Processing", "Validate schema, deduplicate by event ID, handle late and out-of-order events with watermarks."], ["Serving", "Use a low-latency store for current values; keep the lakehouse as the system of record."], ["Monitoring", "Track consumer lag, end-to-end latency, throughput and malformed messages."]],
+    iq: ["How do you prevent duplicate or out-of-order updates?", "Use event IDs or sequence numbers, define the ordering key, reject stale updates by version, and make sink writes idempotent so replays are safe."] },
+  { n: "03 · Lakehouse", title: "Medallion lakehouse (Bronze → Silver → Gold)", t: "de",
+    desc: "Separate raw, validated and business-ready data so quality issues are traceable and fixable.",
+    flow: [["Sources", "Batch / CDC"], ["Bronze", "Raw / replayable"], ["Silver", "Clean / deduped"], ["Gold", "Business marts"], ["Consumers", "BI / ML / APIs"]],
+    points: [["Bronze", "Source-aligned data plus batch IDs and load timestamps."], ["Silver", "Schema enforcement, deduplication, standardisation and reference-data joins."], ["Gold", "Business definitions, aggregates and star schemas for reporting."], ["Governance", "Catalogue, lineage, access control (Unity Catalog / Purview) and data quality metrics."]],
+    iq: ["Why not transform straight from source to Gold?", "Without Bronze you can't replay after a bug; without Silver every Gold table re-implements cleaning. Layers isolate failures and make fixes reproducible."] },
+  { n: "04 · ML platform", title: "End-to-end ML training & serving", t: "ai",
+    desc: "Turn curated data into a monitored, versioned model served in batch or real time.",
+    flow: [["Feature pipelines", "Spark / SQL"], ["Feature store", "Offline + online"], ["Training", "Experiments / HPO"], ["Model registry", "Versioned + approved"], ["Serving", "Batch / REST endpoint"], ["Monitoring", "Drift / quality"]],
+    points: [["Features", "Compute once, reuse for training and inference; enforce point-in-time correctness."], ["Training", "Track parameters, data versions and metrics (e.g. MLflow) for reproducibility."], ["Registry & CI/CD", "Promote models through stages with automated tests and approval gates."], ["Monitoring", "Watch data drift, prediction drift and business KPIs; trigger retraining on alerts."]],
+    iq: ["How do you avoid training/serving skew?", "Share feature definitions through a feature store or a single library, log serving inputs, and compare their distributions to training data continuously."] },
+  { n: "05 · GenAI", title: "Retrieval-Augmented Generation (RAG) system", t: "llm",
+    desc: "Ground LLM answers in private, current knowledge with citations and guardrails.",
+    flow: [["Documents", "PDF / Wiki / DB"], ["Ingest & chunk", "Parse + metadata"], ["Embed", "Embedding model"], ["Vector index", "Hybrid search"], ["Retrieve & re-rank", "Top-k context"], ["LLM", "Answer + citations"]],
+    points: [["Chunking", "Split on semantic boundaries with overlap; attach source, version and ACL metadata."], ["Retrieval", "Combine vector and keyword (hybrid) search, filter by metadata, then re-rank."], ["Generation", "Prompt the model to answer only from context, cite sources and abstain when unsure."], ["Evaluation", "Measure retrieval recall, groundedness and answer quality on a golden set; red-team for prompt injection."]],
+    iq: ["Your RAG system gives wrong answers. How do you debug it?", "Separate retrieval from generation: check whether the right chunks were retrieved (recall@k). If not, fix chunking, embeddings or filters; if yes, fix the prompt, context ordering or model."] },
+  { n: "06 · Agents", title: "Tool-using LLM agent", t: "llm",
+    desc: "Let an LLM plan and call tools (APIs, SQL, search) safely to complete multi-step tasks.",
+    flow: [["User request", ""], ["Planner LLM", "Reason + choose tool"], ["Tools", "APIs / SQL / Search"], ["Observations", "Results + memory"], ["Final answer", "With trace"]],
+    points: [["Tool contracts", "Strict JSON schemas, input validation and least-privilege credentials."], ["Control loop", "Cap iterations and cost; handle tool errors explicitly."], ["Safety", "Treat tool output as untrusted; require human approval for destructive actions."], ["Observability", "Log every step (prompt, tool call, result) for debugging and evaluation."]],
+    iq: ["How do you stop an agent from taking a harmful action?", "Scope tool permissions, validate arguments, add confirmation gates for irreversible operations, and defend against prompt injection from retrieved content."] },
+];
+
+const PATTERNS = [
+  ["Two pointers", "Sorted array or pair/triplet sums; reversing; partitioning in place.", "Signal: sorted input, find pair, in-place"],
+  ["Sliding window", "Longest/shortest contiguous subarray or substring meeting a condition.", "Signal: contiguous, at most K, longest/shortest"],
+  ["Hash map / set", "O(1) lookups for counts, complements, seen-before checks.", "Signal: frequency, duplicates, two-sum"],
+  ["Prefix sums", "Range sums and subarray-sum-equals-K in O(n).", "Signal: many range queries, subarray sum"],
+  ["Binary search", "Search sorted data — or binary search on the answer space.", "Signal: sorted, minimise the maximum, monotonic"],
+  ["Monotonic stack", "Next greater/smaller element; histogram areas.", "Signal: next greater, span, temperatures"],
+  ["Heap / priority queue", "Top-K, K-way merge, scheduling, running median.", "Signal: k largest, stream, merge sorted"],
+  ["BFS", "Shortest path in unweighted graphs; level-order traversal.", "Signal: minimum steps, levels, grid distance"],
+  ["DFS / backtracking", "Explore all paths, permutations, subsets, combinations.", "Signal: all combinations, generate, N-Queens"],
+  ["Union-Find", "Dynamic connectivity, connected components, cycle detection.", "Signal: groups, connected, redundant edge"],
+  ["Topological sort", "Ordering with dependencies in a DAG (Kahn's algorithm).", "Signal: prerequisites, build order"],
+  ["Dynamic programming", "Overlapping subproblems with optimal substructure.", "Signal: count ways, min cost, max profit"],
+  ["Intervals", "Sort by start then merge, insert or count overlaps.", "Signal: meetings, overlapping ranges"],
+  ["Trie", "Prefix search, autocomplete and word dictionaries.", "Signal: prefix, starts with, word search"],
+];
+
+/* ---------- Resources ---------- */
+const DONE_KEY = "hub.done.v1";
+const done = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]"));
+let activeTrack = "";
+const trackChips = document.getElementById("trackChips");
+[["", "All tracks"], ...Object.entries(TRACKS)].forEach(([k, label]) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (k === "" ? " active" : "");
+  b.textContent = label;
+  b.onclick = () => { activeTrack = k; [...trackChips.children].forEach(c => c.classList.remove("active")); b.classList.add("active"); renderResources(); };
+  trackChips.appendChild(b);
+});
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function renderResources() {
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  const lv = document.getElementById("level").value;
+  const ty = document.getElementById("type").value;
+  const list = RESOURCES.filter(r =>
+    (!activeTrack || r.t === activeTrack) && (!lv || r.level === lv) && (!ty || r.type === ty) &&
+    (!q || (r.title + " " + r.desc + " " + TRACKS[r.t]).toLowerCase().includes(q)));
+  document.getElementById("resGrid").innerHTML = list.map(r => `
+    <div class="card res ${done.has(r.url) ? "done" : ""}">
+      <span class="tag t-${r.t}">${TRACKS[r.t]}</span><span class="tag">${r.level}</span><span class="tag">${r.type}</span>
+      <h3><a href="${r.url}" target="_blank" rel="noopener">${esc(r.title)} ↗</a></h3>
+      <p>${esc(r.desc)}</p>
+      <div class="foot"><label><input type="checkbox" data-url="${r.url}" ${done.has(r.url) ? "checked" : ""}/> Completed</label></div>
+    </div>`).join("") || `<div class="card">No resources match your filters.</div>`;
+  document.getElementById("resCount").textContent = `${list.length} resources · ${done.size} of ${RESOURCES.length} completed`;
+  document.getElementById("progBar").style.transform = `scaleX(${done.size / RESOURCES.length})`;
+}
+document.getElementById("resGrid").addEventListener("change", e => {
+  if (!e.target.dataset.url) return;
+  e.target.checked ? done.add(e.target.dataset.url) : done.delete(e.target.dataset.url);
+  localStorage.setItem(DONE_KEY, JSON.stringify([...done]));
+  renderResources();
+});
+["search", "level", "type"].forEach(id => document.getElementById(id).addEventListener("input", renderResources));
+renderResources();
+
+/* ---------- Roadmaps ---------- */
+const roadTabs = document.getElementById("roadTabs");
+function renderRoad(k) {
+  [...roadTabs.children].forEach(c => c.classList.toggle("active", c.dataset.k === k));
+  document.getElementById("roadSteps").innerHTML = ROADMAPS[k].map((s, i) => `
+    <div class="card step"><div class="num">0${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p><small>Suggested: ${s[2]}</small></div>`).join("");
+}
+Object.entries(TRACKS).forEach(([k, label]) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.dataset.k = k; b.textContent = label; b.onclick = () => renderRoad(k);
+  roadTabs.appendChild(b);
+});
+renderRoad("ai");
+
+/* ---------- Daily challenge ---------- */
+const dayIndex = Math.floor(Date.now() / 86400000);
+let chOffset = 0;
+function renderChallenge() {
+  const n = CHALLENGES.length;
+  const c = CHALLENGES[((dayIndex + chOffset) % n + n) % n];
+  const d = new Date((dayIndex + chOffset) * 86400000);
+  document.getElementById("chTag").textContent = c.tag;
+  document.getElementById("chTag").className = "tag t-" + c.t;
+  document.getElementById("chDate").textContent = chOffset === 0 ? "Today" : d.toISOString().slice(0, 10);
+  document.getElementById("chTitle").textContent = c.title;
+  document.getElementById("chPrompt").textContent = c.prompt;
+  document.getElementById("chCode").textContent = c.code;
+  document.getElementById("chWhy").textContent = c.why;
+  document.getElementById("chSolution").classList.remove("show");
+  document.getElementById("chReveal").textContent = "Reveal solution";
+}
+document.getElementById("chReveal").onclick = e => {
+  const s = document.getElementById("chSolution").classList.toggle("show");
+  e.target.textContent = s ? "Hide solution" : "Reveal solution";
+};
+document.getElementById("chPrev").onclick = () => { chOffset--; renderChallenge(); };
+document.getElementById("chNext").onclick = () => { chOffset++; renderChallenge(); };
+renderChallenge();
+
+/* ---------- Quiz ---------- */
+let quizSet = [], qi = 0, score = 0;
+const quizTabs = document.getElementById("quizTabs");
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startQuiz(k) {
+  [...quizTabs.children].forEach(c => c.classList.toggle("active", c.dataset.k === k));
+  quizSet = shuffle(QUIZ.filter(q => !k || q.t === k)).slice(0, 8);
+  qi = 0; score = 0; renderQ();
+}
+function renderQ() {
+  const nextBtn = document.getElementById("qNext");
+  const ex = document.getElementById("qExplain");
+  ex.classList.remove("show"); nextBtn.style.display = "none";
+  document.getElementById("qScore").textContent = `Score: ${score}`;
+  if (qi >= quizSet.length) {
+    document.getElementById("qNum").textContent = "Finished";
+    document.getElementById("qText").textContent = `You scored ${score} / ${quizSet.length}. ${score === quizSet.length ? "Excellent! 🎉" : "Review the explanations and try again."}`;
+    document.getElementById("qOpts").innerHTML = `<button class="btn primary" id="qRestart">Restart quiz</button>`;
+    document.getElementById("qRestart").onclick = () => startQuiz(quizTabs.querySelector(".active").dataset.k);
+    return;
+  }
+  const q = quizSet[qi];
+  document.getElementById("qNum").textContent = `Question ${qi + 1} of ${quizSet.length} · ${TRACKS[q.t]}`;
+  document.getElementById("qText").textContent = q.q;
+  const opts = document.getElementById("qOpts");
+  opts.innerHTML = "";
+  q.o.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = o;
+    b.onclick = () => {
+      [...opts.children].forEach((c, j) => { c.disabled = true; if (j === q.a) c.classList.add("correct"); });
+      if (i === q.a) score++; else b.classList.add("wrong");
+      document.getElementById("qScore").textContent = `Score: ${score}`;
+      ex.innerHTML = `<b>${i === q.a ? "Correct." : "Not quite."}</b> ${esc(q.e)}`;
+      ex.classList.add("show"); nextBtn.style.display = "inline-block";
+    };
+    opts.appendChild(b);
+  });
+}
+document.getElementById("qNext").onclick = () => { qi++; renderQ(); };
+[["", "Mixed"], ...Object.entries(TRACKS)].forEach(([k, label]) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.dataset.k = k; b.textContent = label; b.onclick = () => startQuiz(k);
+  quizTabs.appendChild(b);
+});
+startQuiz("");
+
+/* ---------- Find the bug ---------- */
+let bi = dayIndex % BUGS.length;
+function renderBug() {
+  const b = BUGS[bi];
+  document.getElementById("bugTag").textContent = b.tag;
+  document.getElementById("bugTitle").textContent = b.title;
+  document.getElementById("bugStory").textContent = b.story;
+  document.getElementById("bugCode").textContent = b.code;
+  document.getElementById("bugCause").textContent = b.cause;
+  document.getElementById("bugFix").textContent = b.fix;
+  document.getElementById("bugAnswer").classList.remove("show");
+  document.getElementById("bugReveal").textContent = "Reveal root cause";
+}
+document.getElementById("bugReveal").onclick = e => {
+  const s = document.getElementById("bugAnswer").classList.toggle("show");
+  e.target.textContent = s ? "Hide root cause" : "Reveal root cause";
+};
+document.getElementById("bugNext").onclick = () => { bi = (bi + 1) % BUGS.length; renderBug(); };
+renderBug();
+
+/* ---------- Architectures ---------- */
+document.getElementById("archList").innerHTML = ARCHITECTURES.map((a, i) => `
+  <details class="card arch" ${i === 0 ? "open" : ""}>
+    <summary>
+      <div><span class="tag t-${a.t}">${a.n}</span><h3>${a.title}</h3><div style="color:var(--muted)">${a.desc}</div></div>
+      <span class="plus">+</span>
+    </summary>
+    <div class="flow">${a.flow.map(f => `<div class="node">${f[0]}${f[1] ? `<small>${f[1]}</small>` : ""}</div>`).join('<span class="arrow">→</span>')}</div>
+    <ul>${a.points.map(p => `<li><b>${p[0]}:</b> ${p[1]}</li>`).join("")}</ul>
+    <div class="iq"><b>Interview question:</b> ${a.iq[0]}<br/><span style="color:var(--muted)"><b>Answer approach:</b> ${a.iq[1]}</span></div>
+  </details>`).join("");
+
+/* ---------- DSA patterns ---------- */
+document.getElementById("patternGrid").innerHTML = PATTERNS.map(p => `
+  <div class="card pattern"><h3>${p[0]}</h3><p>${p[1]}</p><div class="when">${p[2]}</div></div>`).join("");
+
+/* ---------- Stats ---------- */
+document.getElementById("statRes").textContent = RESOURCES.length;
+document.getElementById("statQ").textContent = QUIZ.length + CHALLENGES.length + BUGS.length;
+document.getElementById("statArch").textContent = ARCHITECTURES.length;
+
+/* ---------- GitHub repos (live) ---------- */
+const GH_USER = "srinugsr2020";
+fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=updated`)
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(repos => {
+    repos = repos.filter(r => !r.archived).slice(0, 12);
+    document.getElementById("repoGrid").innerHTML = repos.map(r => `
+      <div class="card repo">
+        <h3><a href="${r.html_url}" target="_blank" rel="noopener">${esc(r.name)}</a></h3>
+        <p>${esc(r.description || "No description yet.")}</p>
+        <div class="meta"><span>${r.language ? esc(r.language) : "—"}</span><span>★ ${r.stargazers_count}</span>${r.fork ? "<span>Fork</span>" : ""}</div>
+      </div>`).join("");
+  })
+  .catch(() => {
+    document.getElementById("repoGrid").innerHTML = `<div class="card">Couldn't load repositories right now. <a href="https://github.com/${GH_USER}?tab=repositories" target="_blank" rel="noopener">View them on GitHub ↗</a></div>`;
+  });
+</script>
+</body>
+</html>

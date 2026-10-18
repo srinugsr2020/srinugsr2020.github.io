@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<script>try { const t = localStorage.getItem("hub.theme") || "graphite"; if (t !== "midnight") document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = "graphite"; }</script>
+<script>try { const t = localStorage.getItem("hub.theme") || "paper"; if (t !== "midnight") document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = "paper"; }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Learning Hub · AI/ML · LLMs · RAG · Agents · Data Engineering · DSA</title>
 <meta name="description" content="A curated hub of AI/ML, LLM, Data Engineering and DSA resources, roadmaps, daily challenges, quizzes and architecture patterns." />
@@ -59,10 +59,10 @@
 
   nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
-  .logo { font-weight: 800; font-size: 1.1rem; color: var(--text); }
+  .logo { font-weight: 800; font-size: 1.1rem; color: var(--text); white-space: nowrap; }
   .logo span { color: var(--accent2); }
-  .links { display: flex; gap: 18px; flex-wrap: wrap; }
-  .links a { color: var(--muted); font-size: .92rem; }
+  .links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .links a { color: var(--muted); font-size: .88rem; white-space: nowrap; }
   .links a:hover { color: var(--text); text-decoration: none; }
   @media (max-width: 860px) {
     nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 8px; }
@@ -387,9 +387,8 @@
     </div>
     <label class="theme-pick" title="Change colour theme"><span>Theme</span>
       <select id="themeSel" aria-label="Colour theme">
-        <option value="graphite">Graphite (GitHub dark)</option><option value="midnight">Midnight (navy)</option>
-        <option value="forest">Forest (green)</option><option value="espresso">Espresso (warm)</option>
-        <option value="daylight">Daylight (light)</option><option value="paper">Paper (warm light)</option>
+        <option value="paper">Paper</option><option value="daylight">Daylight</option><option value="graphite">Graphite</option>
+        <option value="midnight">Midnight</option><option value="forest">Forest</option><option value="espresso">Espresso</option>
       </select></label>
   </div>
 </nav>

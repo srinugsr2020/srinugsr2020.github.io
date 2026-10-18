@@ -18,7 +18,7 @@ A single-page learning hub for **AI/ML, LLM Foundations, RAG & Search, Agentic A
 - DSA patterns: 22 patterns with signals, tested Python templates, complexity, pitfalls, worked examples and 101 tracked LeetCode problems; a 30-problem "Which pattern?" trainer; a decision flowchart; and a complexity + Python-idioms quick reference
 - Projects & portfolio: featured projects (edit FEATURED_PROJECTS in index.html), my repos vs forks with search/filter/sort, GitHub stats with 1-hour caching, a portfolio tracker for the 24 roadmap milestone projects, and an interview-ready README template
 
-- Colour themes: Graphite (default), Midnight, Forest, Espresso, Daylight and Paper — switch from the nav bar; the choice is saved per browser
+- Colour themes: Paper (default, warm light), Daylight, Graphite, Midnight, Forest and Espresso — switch from the nav bar; the choice is saved per browser
 - Progress is saved in your browser (localStorage) and validated on load; if storage is blocked (e.g. private mode), the site still works and shows a one-time notice
 - Keyboard and screen-reader friendly: labelled controls, focus kept on re-render, shuffled answer options, and a scrollable nav on mobile
 

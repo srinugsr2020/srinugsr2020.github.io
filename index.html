@@ -7,49 +7,8 @@
 <title>Learning Hub · AI/ML · LLMs · RAG · Agents · Data Engineering · DSA</title>
 <meta name="description" content="A curated hub of AI/ML, LLM, Data Engineering and DSA resources, roadmaps, daily challenges, quizzes and architecture patterns." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>" />
+<link rel="stylesheet" href="assets/hub-theme.css" />
 <style>
-  :root {
-    --bg: #0b1020; --bg2: #111833; --card: #151d3b; --line: #26305a; --surface: #0f1630;
-    --text: #e6e9f5; --muted: #9aa3c7; --accent: #7c5cff; --accent-end: #5b8cff; --accent2: #22d3ee; --on-accent: #ffffff;
-    --code-bg: #0a0f1f; --code-text: #cfd6ff; --diff-add-text: #bbf7d0; --diff-del-text: #fecaca;
-    --ok: #34d399; --bad: #f87171; --warn: #fbbf24;
-    --ai: #a78bfa; --llm: #f472b6; --rag: #fb923c; --agent: #60a5fa; --de: #22d3ee; --dsa: #34d399;
-    --radius: 14px; color-scheme: dark;
-  }
-  [data-theme="graphite"] {
-    --bg: #0d1117; --bg2: #11161d; --card: #161b22; --line: #30363d; --surface: #1c2128;
-    --text: #e6edf3; --muted: #8d96a0; --accent: #2f81f7; --accent-end: #1f6feb; --accent2: #58a6ff; --on-accent: #ffffff;
-    --code-bg: #010409; --code-text: #c9d1d9; --ok: #3fb950; --bad: #f85149; --warn: #d29922;
-    --ai: #bc8cff; --llm: #f778ba; --rag: #ffa657; --agent: #79c0ff; --de: #39c5cf; --dsa: #56d364;
-  }
-  [data-theme="forest"] {
-    --bg: #0a1411; --bg2: #0d1a16; --card: #12231d; --line: #224034; --surface: #0f1f19;
-    --text: #e2f1ea; --muted: #8fb3a3; --accent: #10b981; --accent-end: #14b8a6; --accent2: #5eead4; --on-accent: #04130d;
-    --code-bg: #07100c; --code-text: #cdeee0; --ok: #4ade80; --bad: #f87171; --warn: #facc15;
-    --ai: #c4b5fd; --llm: #f9a8d4; --rag: #fdba74; --agent: #93c5fd; --de: #67e8f9; --dsa: #86efac;
-  }
-  [data-theme="espresso"] {
-    --bg: #15110e; --bg2: #1b1612; --card: #241d17; --line: #3d3128; --surface: #1e1813;
-    --text: #f3ebe3; --muted: #b5a597; --accent: #f59e0b; --accent-end: #f97316; --accent2: #fbbf24; --on-accent: #1a1206;
-    --code-bg: #0f0b08; --code-text: #f1e2cf; --ok: #4ade80; --bad: #f87171; --warn: #fcd34d;
-    --ai: #c4b5fd; --llm: #f9a8d4; --rag: #fdba74; --agent: #93c5fd; --de: #67e8f9; --dsa: #86efac;
-  }
-  [data-theme="daylight"] {
-    --bg: #f6f7fb; --bg2: #eef1f7; --card: #ffffff; --line: #d9deea; --surface: #f3f5fa;
-    --text: #1b2133; --muted: #5b6478; --accent: #5b4bdb; --accent-end: #3b6fe0; --accent2: #0e7490; --on-accent: #ffffff;
-    --code-bg: #f3f5fa; --code-text: #1f2a44; --diff-add-text: #166534; --diff-del-text: #991b1b;
-    --ok: #047857; --bad: #b91c1c; --warn: #92400e;
-    --ai: #6d28d9; --llm: #be185d; --rag: #c2410c; --agent: #1d4ed8; --de: #0e7490; --dsa: #047857;
-    color-scheme: light;
-  }
-  [data-theme="paper"] {
-    --bg: #f8f4ec; --bg2: #f1eadc; --card: #fffdf8; --line: #e2d6c0; --surface: #f6efe2;
-    --text: #2b2418; --muted: #6f6250; --accent: #b45309; --accent-end: #c2410c; --accent2: #0f766e; --on-accent: #ffffff;
-    --code-bg: #f6efe2; --code-text: #2b2418; --diff-add-text: #166534; --diff-del-text: #991b1b;
-    --ok: #15803d; --bad: #b91c1c; --warn: #a16207;
-    --ai: #6d28d9; --llm: #be185d; --rag: #c2410c; --agent: #1d4ed8; --de: #0e7490; --dsa: #15803d;
-    color-scheme: light;
-  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
@@ -384,6 +343,7 @@
       <a href="#bug">Find the bug</a>
       <a href="#architecture">Architectures</a>
       <a href="#dsa">DSA patterns</a>
+      <a href="practice/index.html">Coding practice</a>
       <a href="#projects">Projects</a>
     </div>
     <label class="theme-pick" title="Change colour theme"><span>Theme</span>
@@ -561,6 +521,7 @@
     <div class="kicker">Recognise the pattern</div>
     <h2>DSA patterns</h2>
     <p class="sub">Most interview problems map to a small set of patterns. Learn each pattern's signals and template, train your recognition with real problem statements, and track the practice problems you've solved.</p>
+    <p><a class="btn" href="practice/index.html">Browse coding interview practice &rarr;</a></p>
     <div class="tabs" id="patTabs"></div>
     <div id="patView"></div>
   </div>
